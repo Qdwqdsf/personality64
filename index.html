@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="星軌心譜｜完全免費的原創 64 型六維人格測驗，結合精力方向、獲取資訊、做出決策、生活方式、處事節奏與互動溫度，即時生成專屬六維畫像。">
+  <title>星軌心譜｜64 型原創人格測驗</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <!-- 原創背景裝飾：星點、軌道光環與柔光光暈（純裝飾不遮擋內容） -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="glow-orb glow-orb--1"></div>
+    <div class="glow-orb glow-orb--2"></div>
+    <div class="glow-orb glow-orb--3"></div>
+    <svg class="ambient-constellation" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <radialGradient id="starDot" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.9"/>
+          <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <circle cx="960" cy="180" r="240" fill="none" stroke="rgba(129, 140, 248, 0.10)" stroke-width="1" stroke-dasharray="6 8"/>
+      <circle cx="960" cy="180" r="340" fill="none" stroke="rgba(56, 189, 248, 0.07)" stroke-width="1"/>
+      <circle cx="180" cy="640" r="220" fill="none" stroke="rgba(244, 114, 182, 0.08)" stroke-width="1" stroke-dasharray="4 7"/>
+      <polyline points="110,120 220,170 310,115 430,190" fill="none" stroke="rgba(148, 163, 184, 0.14)" stroke-width="1"/>
+      <polyline points="820,540 930,490 1030,565 1120,480" fill="none" stroke="rgba(148, 163, 184, 0.14)" stroke-width="1"/>
+      <circle cx="110" cy="120" r="3" fill="url(#starDot)"/>
+      <circle cx="220" cy="170" r="4" fill="url(#starDot)"/>
+      <circle cx="310" cy="115" r="2.5" fill="url(#starDot)"/>
+      <circle cx="430" cy="190" r="3.5" fill="url(#starDot)"/>
+      <circle cx="820" cy="540" r="3" fill="url(#starDot)"/>
+      <circle cx="930" cy="490" r="4" fill="url(#starDot)"/>
+      <circle cx="1030" cy="565" r="2.5" fill="url(#starDot)"/>
+      <circle cx="1120" cy="480" r="3.5" fill="url(#starDot)"/>
+      <circle cx="640" cy="95" r="2" fill="rgba(248, 250, 252, 0.45)"/>
+      <circle cx="520" cy="690" r="2" fill="rgba(248, 250, 252, 0.35)"/>
+      <circle cx="1060" cy="240" r="2.5" fill="rgba(251, 191, 36, 0.5)"/>
+      <circle cx="240" cy="410" r="2" fill="rgba(56, 189, 248, 0.45)"/>
+    </svg>
+  </div>
+
+  <div class="app-shell">
+    <!-- 頂部品牌列 -->
+    <header class="site-header">
+      <a href="#home" id="brand-link" class="brand" aria-label="返回星軌心譜首頁">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <rect x="2" y="2" width="36" height="36" rx="11" fill="rgba(30, 27, 75, 0.9)" stroke="rgba(56, 189, 248, 0.45)" stroke-width="1.4"/>
+            <ellipse cx="20" cy="20" rx="13" ry="6.5" transform="rotate(-26 20 20)" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="1.4" stroke-dasharray="3 2.5"/>
+            <path d="M20 8L22.6 17.4L32 20L22.6 22.6L20 32L17.4 22.6L8 20L17.4 17.4L20 8Z" fill="#c084fc"/>
+            <circle cx="20" cy="20" r="2.2" fill="#f8fafc"/>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">星軌心譜</span>
+          <span class="brand__sub">64 型原創人格探索</span>
+        </span>
+      </a>
+      <div class="header-pill">完全免費 · 不鎖結果</div>
+    </header>
+
+    <main class="main-content">
+      <!-- 1. 首頁視圖 -->
+      <section id="view-home" class="view is-active" aria-labelledby="hero-title">
+        <div class="glass-card hero-card">
+          <div class="hero-card__inner">
+            <div class="hero-copy">
+              <span class="eyebrow-badge">
+                <span class="eyebrow-dot" aria-hidden="true"></span>
+                六維光譜 · 60 題精準校準
+              </span>
+              <h1 id="hero-title" class="hero-title">
+                描繪你獨一無二的
+                <span class="text-gradient">64 型人格星軌</span>
+              </h1>
+              <p class="hero-desc">
+                跳脫非黑即白的四字標籤。星軌心譜在經典四維性格傾向之外，加入「果斷 / 糾結（A/O）」與「溫暖 / 高冷（C/H）」兩條日常風格座標，從 60 道貼近校園與生活情境的題目，免費為你展開立體性格光譜。
+              </p>
+              <div class="hero-actions">
+                <button type="button" id="btn-start" class="btn btn-primary btn-lg">
+                  <span>開始測驗</span>
+                  <span class="btn-meta">60 題 · 約 6 分鐘</span>
+                </button>
+                <a href="#dimensions-section" class="btn btn-ghost">認識六大維度</a>
+              </div>
+              <p class="hero-note">免登入、無付費解鎖、測驗結果僅保存於你的本機瀏覽器。</p>
+            </div>
+
+            <!-- 原創幾何星圖插畫 -->
+            <div class="hero-visual" aria-hidden="true">
+              <svg class="hero-orbit-svg" viewBox="0 0 260 260" fill="none">
+                <defs>
+                  <linearGradient id="heroRingA" x1="20" y1="20" x2="240" y2="240" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.75"/>
+                    <stop offset="50%" stop-color="#a78bfa" stop-opacity="0.55"/>
+                    <stop offset="100%" stop-color="#f472b6" stop-opacity="0.75"/>
+                  </linearGradient>
+                  <linearGradient id="heroCore" x1="80" y1="80" x2="180" y2="180" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#38bdf8"/>
+                    <stop offset="55%" stop-color="#8b5cf6"/>
+                    <stop offset="100%" stop-color="#ec4899"/>
+                  </linearGradient>
+                </defs>
+                <circle cx="130" cy="130" r="106" stroke="rgba(148, 163, 184, 0.16)" stroke-width="1" stroke-dasharray="4 6"/>
+                <circle cx="130" cy="130" r="78" stroke="url(#heroRingA)" stroke-width="1.6" stroke-opacity="0.65"/>
+                <circle cx="130" cy="130" r="46" stroke="rgba(248, 250, 252, 0.18)" stroke-width="1.2"/>
+                <polygon points="130,36 211,83 211,177 130,224 49,177 49,83" fill="rgba(99, 102, 241, 0.12)" stroke="rgba(167, 139, 250, 0.45)" stroke-width="1.3"/>
+                <line x1="130" y1="36" x2="130" y2="224" stroke="rgba(148, 163, 184, 0.22)" stroke-width="1"/>
+                <line x1="49" y1="83" x2="211" y2="177" stroke="rgba(148, 163, 184, 0.22)" stroke-width="1"/>
+                <line x1="211" y1="83" x2="49" y2="177" stroke="rgba(148, 163, 184, 0.22)" stroke-width="1"/>
+                <path d="M130 92L139 121L168 130L139 139L130 168L121 139L92 130L121 121L130 92Z" fill="url(#heroCore)"/>
+                <circle cx="130" cy="130" r="6" fill="#f8fafc"/>
+                <!-- 六維星點 -->
+                <circle cx="130" cy="36" r="6" fill="#f59e0b"/>
+                <circle cx="211" cy="83" r="6" fill="#10b981"/>
+                <circle cx="211" cy="177" r="6" fill="#0ea5e9"/>
+                <circle cx="130" cy="224" r="6" fill="#14b8a6"/>
+                <circle cx="49" cy="177" r="6" fill="#d946ef"/>
+                <circle cx="49" cy="83" r="6" fill="#fb7185"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- 上次測驗結果快顯卡（僅於有 localStorage 紀錄時顯示） -->
+        <div id="saved-result-card" class="glass-card saved-card" hidden>
+          <div class="saved-card__info">
+            <span class="saved-card__label">你上次完成的星軌紀錄</span>
+            <div class="saved-card__title-row">
+              <strong id="saved-result-code" class="saved-card__code">ESTP-O-H</strong>
+              <span id="saved-result-title" class="saved-card__name">現場破局者</span>
+            </div>
+            <p id="saved-result-meta" class="saved-card__meta"></p>
+          </div>
+          <button type="button" id="btn-view-last" class="btn btn-secondary">睇返上次結果</button>
+        </div>
+
+        <!-- 測驗流程 3 步說明 -->
+        <section class="section-block" aria-labelledby="steps-heading">
+          <div class="section-head">
+            <h2 id="steps-heading" class="section-title">三步完成你的性格座標</h2>
+            <p class="section-subtitle">沒有標準答案，越貼近真實直覺越準確</p>
+          </div>
+          <div class="steps-grid">
+            <article class="glass-card step-card">
+              <span class="step-num">01</span>
+              <h3 class="step-card__title">按直覺逐題作答</h3>
+              <p class="step-card__desc">共 60 道生活情境題，提供 5 級同意程度選項，點選後自動跳往下一題，亦可隨時返回修改。</p>
+            </article>
+            <article class="glass-card step-card">
+              <span class="step-num">02</span>
+              <h3 class="step-card__title">雙極六維即時運算</h3>
+              <p class="step-card__desc">每個維度均衡配置正反向題目，即時計算兩端傾向百分比，組合成如 ESTP-O-H 的 64 型代碼。</p>
+            </article>
+            <article class="glass-card step-card">
+              <span class="step-num">03</span>
+              <h3 class="step-card__title">免費查看完整畫像</h3>
+              <p class="step-card__desc">立刻閱讀你的專屬稱號、六維光譜條、核心優勢與盲點提醒，並一鍵複製結果分享給朋友。</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- 六維度卡片解釋 -->
+        <section id="dimensions-section" class="section-block" aria-labelledby="dims-heading">
+          <div class="section-head">
+            <h2 id="dims-heading" class="section-title">認識六大性格維度</h2>
+            <p class="section-subtitle">四個核心軸線搭配兩條風格後綴，交織出 2⁶ = 64 種細膩組合</p>
+          </div>
+          <div id="dimensions-grid" class="dimensions-grid"></div>
+        </section>
+      </section>
+
+      <!-- 2. 測驗作答視圖 -->
+      <section id="view-quiz" class="view" aria-labelledby="question-text" hidden>
+        <div class="glass-card quiz-card">
+          <div class="quiz-top">
+            <button type="button" id="btn-quit-quiz" class="btn-link">← 返回首頁</button>
+            <div class="quiz-progress-meta">
+              <span id="quiz-counter" class="quiz-counter">第 1 / 60 題</span>
+              <span id="quiz-percent" class="quiz-percent">已完成 0%</span>
+            </div>
+          </div>
+
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="quiz-progressbar">
+            <div id="quiz-progress-fill" class="progress-fill" style="width: 0%"></div>
+          </div>
+
+          <div class="question-stage">
+            <span id="question-badge" class="question-badge">題目 01</span>
+            <h2 id="question-text" class="question-text">載入題目中…</h2>
+            <p class="question-hint">請依你大多數時候的真實反應作答，不用思考「應該怎麼選」。</p>
+          </div>
+
+          <div id="options-list" class="options-list" role="radiogroup" aria-labelledby="question-text">
+            <button type="button" class="option-btn" data-value="1">
+              <span class="option-btn__dot option-btn__dot--1" aria-hidden="true"></span>
+              <span class="option-btn__label">非常不同意</span>
+              <span class="option-btn__key">1</span>
+            </button>
+            <button type="button" class="option-btn" data-value="2">
+              <span class="option-btn__dot option-btn__dot--2" aria-hidden="true"></span>
+              <span class="option-btn__label">不同意</span>
+              <span class="option-btn__key">2</span>
+            </button>
+            <button type="button" class="option-btn" data-value="3">
+              <span class="option-btn__dot option-btn__dot--3" aria-hidden="true"></span>
+              <span class="option-btn__label">中立</span>
+              <span class="option-btn__key">3</span>
+            </button>
+            <button type="button" class="option-btn" data-value="4">
+              <span class="option-btn__dot option-btn__dot--4" aria-hidden="true"></span>
+              <span class="option-btn__label">同意</span>
+              <span class="option-btn__key">4</span>
+            </button>
+            <button type="button" class="option-btn" data-value="5">
+              <span class="option-btn__dot option-btn__dot--5" aria-hidden="true"></span>
+              <span class="option-btn__label">非常同意</span>
+              <span class="option-btn__key">5</span>
+            </button>
+          </div>
+
+          <div class="quiz-nav">
+            <button type="button" id="btn-prev" class="btn btn-secondary" disabled>← 上一題</button>
+            <span id="quiz-answered-note" class="quiz-answered-note">點選選項將自動前往下一題</span>
+            <button type="button" id="btn-next" class="btn btn-secondary" hidden>下一題 →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 測驗結果視圖 -->
+      <section id="view-result" class="view" aria-labelledby="result-code" hidden>
+        <div class="glass-card result-hero">
+          <div class="result-hero__top">
+            <div id="result-emblem" class="result-emblem" aria-hidden="true"></div>
+            <div class="result-identity">
+              <div class="result-badges">
+                <span id="result-group" class="group-pill">星群</span>
+                <span id="result-ao-pill" class="suffix-pill">A/O</span>
+                <span id="result-ch-pill" class="suffix-pill">C/H</span>
+              </div>
+              <h1 id="result-code" class="result-code">----</h1>
+              <div id="result-title" class="result-title">類型稱號</div>
+              <p id="result-tagline" class="result-tagline"></p>
+            </div>
+          </div>
+
+          <p id="result-short-intro" class="result-short-intro"></p>
+
+          <div class="result-actions">
+            <button type="button" id="btn-copy-result" class="btn btn-primary">複製結果文字</button>
+            <button type="button" id="btn-retake" class="btn btn-secondary">重新測驗</button>
+            <button type="button" id="btn-home" class="btn btn-ghost">返回首頁</button>
+          </div>
+        </div>
+
+        <!-- 六維百分比條 -->
+        <div class="glass-card result-spectrum">
+          <div class="section-head section-head--compact">
+            <h2 class="section-title">六維度傾向光譜</h2>
+            <p class="section-subtitle">每條軸線兩端相加為 100%，數值越高代表該方向越鮮明</p>
+          </div>
+          <div id="result-bars" class="result-bars"></div>
+        </div>
+
+        <!-- 四分頁深度欄 -->
+        <div class="glass-card result-tabs-card">
+          <div class="tabs-nav" role="tablist" aria-label="人格解析分頁">
+            <button type="button" class="tab-btn is-active" role="tab" id="tab-portrait" aria-selected="true" aria-controls="panel-portrait" data-tab="portrait">基本畫像</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-jung" aria-selected="false" aria-controls="panel-jung" data-tab="jung">榮格八維</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-career" aria-selected="false" aria-controls="panel-career" data-tab="career">職場小結</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-love" aria-selected="false" aria-controls="panel-love" data-tab="love">戀愛錦囊</button>
+          </div>
+
+          <!-- 分頁 1：基本畫像 -->
+          <div id="panel-portrait" class="tab-panel is-active" role="tabpanel" aria-labelledby="tab-portrait">
+            <div class="portrait-summary-box">
+              <h3 class="panel-heading">性格全景與風格組合</h3>
+              <p id="portrait-summary-text" class="panel-paragraph"></p>
+              <div class="suffix-notes-grid">
+                <div class="suffix-note-card">
+                  <span id="suffix-ao-badge" class="suffix-note-card__badge"></span>
+                  <p id="suffix-ao-desc" class="suffix-note-card__desc"></p>
+                </div>
+                <div class="suffix-note-card">
+                  <span id="suffix-ch-badge" class="suffix-note-card__badge"></span>
+                  <p id="suffix-ch-desc" class="suffix-note-card__desc"></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="portrait-columns">
+              <div class="trait-box trait-box--strength">
+                <h3 class="panel-heading">核心優勢</h3>
+                <ul id="portrait-strengths" class="trait-list"></ul>
+              </div>
+              <div class="trait-box trait-box--blind">
+                <h3 class="panel-heading">留意盲點</h3>
+                <ul id="portrait-blindspots" class="trait-list"></ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- 分頁 2：榮格八維佔位 -->
+          <div id="panel-jung" class="tab-panel" role="tabpanel" aria-labelledby="tab-jung" hidden>
+            <div class="coming-soon-panel">
+              <div class="coming-soon-icon" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <circle cx="32" cy="32" r="24" stroke="#8b5cf6" stroke-opacity="0.5" stroke-width="1.6" stroke-dasharray="4 4"/>
+                  <polygon points="32,12 46,20 52,36 40,50 24,50 12,36 18,20" fill="rgba(139, 92, 246, 0.14)" stroke="#a78bfa" stroke-width="1.6"/>
+                  <circle cx="32" cy="32" r="5" fill="#38bdf8"/>
+                </svg>
+              </div>
+              <span class="coming-soon-badge">第 2 輪更新預告</span>
+              <h3 class="coming-soon-title">榮格八維認知功能（第 2 輪加入，敬請期待）</h3>
+              <p class="coming-soon-desc">
+                第 2 輪將依你的四字母核心與後綴傾向，展開主導、輔助、第三與劣勢功能排列（Ni / Ne / Si / Se / Ti / Te / Fi / Fe），解析你的思維優先級與壓力切換機制。
+              </p>
+              <ul class="coming-soon-list">
+                <li>八維功能能量排序條與原創功能釋義</li>
+                <li>日常心流模式 vs. 疲勞防禦狀態對照</li>
+                <li>64 型各自專屬的認知偏置微調說明</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 分頁 3：職場小結佔位 -->
+          <div id="panel-career" class="tab-panel" role="tabpanel" aria-labelledby="tab-career" hidden>
+            <div class="coming-soon-panel">
+              <div class="coming-soon-icon" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <rect x="12" y="16" width="40" height="34" rx="8" fill="rgba(20, 184, 166, 0.12)" stroke="#14b8a6" stroke-width="1.6"/>
+                  <path d="M22 36L29 29L35 34L43 24" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="43" cy="24" r="3" fill="#fbbf24"/>
+                </svg>
+              </div>
+              <span class="coming-soon-badge">第 2 輪更新預告</span>
+              <h3 class="coming-soon-title">學習與職場小結（第 2 輪加入，敬請期待）</h3>
+              <p class="coming-soon-desc">
+                第 2 輪將補齊屬於你這個 64 型座標的學習習慣、分組協作角色、適合發揮的工作氛圍，以及面對死線與團隊溝通的實用小貼士。
+              </p>
+              <ul class="coming-soon-list">
+                <li>專屬團隊位置與協作優勢雷達</li>
+                <li>容易耗竭的工作環境避雷指南</li>
+                <li>結合 A/O 節奏與 C/H 溝通風格的職場建議</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 分頁 4：戀愛錦囊佔位 -->
+          <div id="panel-love" class="tab-panel" role="tabpanel" aria-labelledby="tab-love" hidden>
+            <div class="coming-soon-panel">
+              <div class="coming-soon-icon" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <circle cx="26" cy="32" r="14" stroke="#f472b6" stroke-width="1.6" fill="rgba(244, 114, 182, 0.1)"/>
+                  <circle cx="38" cy="32" r="14" stroke="#38bdf8" stroke-width="1.6" fill="rgba(56, 189, 248, 0.1)"/>
+                  <circle cx="32" cy="32" r="3.5" fill="#f8fafc"/>
+                </svg>
+              </div>
+              <span class="coming-soon-badge">第 2 輪更新預告</span>
+              <h3 class="coming-soon-title">人際與戀愛錦囊（第 2 輪加入，敬請期待）</h3>
+              <p class="coming-soon-desc">
+                第 2 輪將細寫你在親密關係、友誼裡的表達方式與安全感需求，特別拆解「溫暖 C / 高冷 H」與「果斷 A / 糾結 O」對磨合節奏的影響。
+              </p>
+              <ul class="coming-soon-list">
+                <li>心動訊號、相處地雷與安全感開關</li>
+                <li>不同性格組合的互補與溝通翻譯機</li>
+                <li>給伴侶與摯友的使用說明書</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>星軌心譜 · 原創 64 型性格光譜測驗（第 1 輪）｜純靜態離線可用 · 不蒐集任何個人資料</p>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./js/questions.js"></script>
+  <script src="./js/types.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
