@@ -16,7 +16,8 @@
 | `css/style.css` | 手機優先響應式樣式表；深色星空漸變背景、玻璃擬態卡片（backdrop-filter）、六維彩色徽章、50% 中線光譜條與無障礙對比度。 |
 | `js/questions.js` | 掛載 `window.P64.DIMENSIONS`（六大維度定義）與 `window.P64.QUESTIONS`（60 題原創生活化繁體中文題目，六維度各 10 題、兩端各 5 題、交錯排列）。 |
 | `js/types.js` | 掛載 `window.P64.GROUPS`（四大學派星群）、`window.P64.TYPES`（16 個基本型原創稱號、標語、簡介、3 項核心優勢、3 項盲點）與 `window.P64.SUFFIXES`（A/O、C/H 後綴標籤與描述）。 |
-| `js/app.js` | 計分引擎（`calculateResult`）、結果文字格式化（`formatCopyText`）、`localStorage` 存取驗證、動態六軸雷達星圖 SVG 生成、作答導航與四分頁切換邏輯。 |
+| `js/content.js` | 第 2 輪原創深度內容庫：掛載 `P64.COGNITIVE_FUNCTIONS`（8 個榮格功能定義）、`P64.MATCH_RULES`（系統化配對法則）、`P64.SUFFIX_MODIFIERS` & `P64.SUFFIX_COMBOS`（64 型後綴進階微調）、`P64.CONTENT`（16 基本型各自原創星軌註記、榮格八維堆疊與壓力爆發、職場角色/風格/注意位、戀愛相處/心動/磨合與 3 組推薦配對）。 |
+| `js/app.js` | 計分引擎（`calculateResult`）、結果文字格式化（`formatCopyText`）、`localStorage` 存取驗證、動態六軸雷達星圖 SVG 生成、作答導航、四分頁真內容動態渲染與後綴微調邏輯。 |
 | `PROJECT_NOTES.md` | 項目架構、計分公式、進度與第 2 輪規劃紀錄。 |
 
 ---
@@ -59,16 +60,26 @@
 
 ---
 
-## 5. 第 2 輪待做清單
-- [ ] **榮格八維分頁**：為 16 型（並結合 A/O 與 C/H 微調）補齊 Ni/Ne/Si/Se/Ti/Te/Fi/Fe 功能排序、心流與壓力狀態解析。
-- [ ] **職場小結分頁**：加入適合學習/工作環境、團隊角色定位、協作避雷與時間管理建議。
-- [ ] **戀愛錦囊分頁**：加入親密關係表達風格、安全感開關、衝突處理與組合互動建議。
-- [ ] **64 型詳細專屬描述**：從「16 基本型 + 2×2 後綴拼接」升級為 64 個獨立交叉細寫版本。
+## 5. 第 2 輪已完成事項（2026-12-16）
+- [x] **新增 `js/content.js` 完整 16 型原創內容庫**：移除三個分頁的「第 2 輪加入」佔位，補齊全部 16 基本型繁體中文原創內容（無抄襲、無共用模板）。
+- [x] **榮格八維分頁**：16 型嚴格依標準 MBTI 四功能堆疊排序（主導 / 輔助 / 第三 / 劣勢），附原創功能實戰解釋、依實測分數微調且嚴格遞減的強弱條形圖，以及劣勢功能壓力爆發狀態與降壓建議。
+- [x] **職場小結分頁**：16 型各自提供職場定位總結、3 個適合角色與原因、3 項工作風格、3 項協作注意位。
+- [x] **戀愛錦囊與系統化配對分頁**：16 型各自提供親密關係總結、3 項相處模式、3 項心動訊號、3 項磨合關鍵位，以及 3 個不重複、不配返自己的推薦配對基本型＋原創理由。
+  - **系統化配對原則（`MATCH_RULES`）**：
+    1. 黃金互補 `(!EI, SN, !TF, !JP)`：同享 `S/N` 頻道，其餘三軸互補。
+    2. 靈魂共振 `(!EI, SN, TF, !JP)`：共享 `S/N` 與 `T/F` 核心視角，`E/I` 與 `J/P` 互補。
+    3. 跨維啟發 `(EI, !SN, !TF, !JP)`：相近社交頻率配對互補認知視角（共享同一組四個榮格功能、排序互補）。
+- [x] **64 型後綴動態修飾**：`A（果斷）/ O（糾結）` 與 `C（溫暖）/ H（高冷）`（嚴守定義不調轉）於基本畫像（含 4 種雙後綴組合短評）、榮格八維、職場小結、戀愛錦囊四處動態疊加，讓 `16 × 4 = 64` 型各有獨立組合。
+- [x] **星軌 UI 視覺與手機驗證**：加入原創線條 SVG 圖示徽章、主題分色頂飾線與配對星群發光卡片；維持 `personality64_result_v1` 舊紀錄完全相容，於 390×844 Headless Chromium 完成 60 題全答、切齊 4 tab 及驗證 `ESTP-A-C` / `INFJ-O-H` / `INTJ-A-H`（0 console error、0 page error、390/390 零橫向溢位）。
+- 本地第 2 輪驗證截圖：`screenshot-r2-profile.png` / `screenshot-r2-functions.png` / `screenshot-r2-career.png` / `screenshot-r2-love.png`（390×844）
+
+---
+
+## 6. 第 3 輪待做清單（留待後續規劃）
 - [ ] **原創類型插圖**：為 4 大星群或 16 基本型設計原創 SVG 角色/星象徽章。
 - [ ] **結果分享圖匯出**：以純前端 Canvas 生成適合 IG Story / 手機保存的 64 型結果圖卡。
 
-## 部署狀態（2026-12-16 第1輪）
-- GitHub repo 已建立並 push：https://github.com/Qdwqdsf/personality64 （main branch，8個檔案）
-- GitHub Pages API 啟用失敗：403 Resource not accessible by personal access token（已知 token 權限限制）
-- 待辦：喺 GitHub 網頁 UI 開 Settings → Pages → Branch: main / (root) → Save，之後 live URL 會係 https://qdwqdsf.github.io/personality64/
-- 本地驗證截圖：screenshot-home.png / screenshot-quiz.png / screenshot-result.png（390x844）
+## 部署狀態（第 1 輪已上線；第 2 輪待用戶審閱後決定 push）
+- GitHub repo：https://github.com/Qdwqdsf/personality64
+- GitHub Pages live URL：https://qdwqdsf.github.io/personality64/ （第 1 輪線上版本）
+- 本地第 1 輪截圖：screenshot-home.png / screenshot-quiz.png / screenshot-result.png（390x844）
