@@ -79,7 +79,7 @@
 - [ ] **原創類型插圖**：為 4 大星群或 16 基本型設計原創 SVG 角色/星象徽章。
 - [ ] **結果分享圖匯出**：以純前端 Canvas 生成適合 IG Story / 手機保存的 64 型結果圖卡。
 
-## 部署狀態（第 1 輪已上線；第 2 輪待用戶審閱後決定 push）
+## 部署狀態（第 2 輪已 push 並上線，2026-12-16）
 - GitHub repo：https://github.com/Qdwqdsf/personality64
-- GitHub Pages live URL：https://qdwqdsf.github.io/personality64/ （第 1 輪線上版本）
+- GitHub Pages live URL：https://qdwqdsf.github.io/personality64/ （第 2 輪線上版本，已驗證 content.js 200、佔位文字消失）
 - 本地第 1 輪截圖：screenshot-home.png / screenshot-quiz.png / screenshot-result.png（390x844）
