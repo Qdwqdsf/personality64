@@ -66,3 +66,9 @@
 - [ ] **64 型詳細專屬描述**：從「16 基本型 + 2×2 後綴拼接」升級為 64 個獨立交叉細寫版本。
 - [ ] **原創類型插圖**：為 4 大星群或 16 基本型設計原創 SVG 角色/星象徽章。
 - [ ] **結果分享圖匯出**：以純前端 Canvas 生成適合 IG Story / 手機保存的 64 型結果圖卡。
+
+## 部署狀態（2026-12-16 第1輪）
+- GitHub repo 已建立並 push：https://github.com/Qdwqdsf/personality64 （main branch，8個檔案）
+- GitHub Pages API 啟用失敗：403 Resource not accessible by personal access token（已知 token 權限限制）
+- 待辦：喺 GitHub 網頁 UI 開 Settings → Pages → Branch: main / (root) → Save，之後 live URL 會係 https://qdwqdsf.github.io/personality64/
+- 本地驗證截圖：screenshot-home.png / screenshot-quiz.png / screenshot-result.png（390x844）
